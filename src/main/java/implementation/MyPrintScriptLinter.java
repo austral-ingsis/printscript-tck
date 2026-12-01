@@ -9,8 +9,6 @@ import printscript.analyzer.AnalyzerRules;
 import printscript.analyzer.AnalyzerRulesLoader;
 import printscript.analyzer.PrintScriptAnalyzer;
 import printscript.common.Version;
-import printscript.common.result.Failure;
-import printscript.common.result.Result;
 import printscript.interpreter.InterpreterFactory;
 import printscript.lexer.LexerFactory;
 import printscript.parser.ParserFactory;
@@ -39,13 +37,8 @@ public class MyPrintScriptLinter implements PrintScriptLinter {
         var interpreter = InterpreterFactory.create(statements, languageVersion, silentOut, prompt -> prompt);
         var analyzer = new PrintScriptAnalyzer(interpreter, rules);
 
-        while (analyzer.hasNext()) {
-            Result<?> result = analyzer.next();
-            if (result instanceof Failure<?> failure) {
-                failure.diagnostics().forEach(d -> handler.reportError(d.message()));
-            }
-        }
-        analyzer.diagnostics().forEach(d -> handler.reportError(d.message()));
+        analyzer.forEachRemaining(
+                diagnostics -> diagnostics.forEach(d -> handler.reportError(d.message())));
     }
 
     private JsonObject translate(JsonObject original) {

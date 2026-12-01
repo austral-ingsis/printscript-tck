@@ -21,8 +21,12 @@ import java.nio.charset.StandardCharsets;
 
 public class MyPrintScriptInterpreter implements PrintScriptInterpreter {
 
+    // Memoria que se libera al quedarse sin heap, para tener lugar donde reportar el error.
+    private static final int RESERVE_BYTES = 256 * 1024;
+
     @Override
     public void execute(InputStream src, String version, PrintEmitter emitter, ErrorHandler handler, InputProvider provider) {
+        byte[] reserve = new byte[RESERVE_BYTES];
         try {
             Version languageVersion = Version.from(version);
             Reader reader = new InputStreamReader(src, StandardCharsets.UTF_8);
@@ -43,6 +47,9 @@ public class MyPrintScriptInterpreter implements PrintScriptInterpreter {
                 }
             }
         } catch (OutOfMemoryError e) {
+            if (reserve.length > 0) {
+                reserve = null;
+            }
             handler.reportError(e.getMessage());
         }
     }
