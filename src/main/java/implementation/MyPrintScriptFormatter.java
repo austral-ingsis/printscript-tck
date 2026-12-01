@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 import printscript.common.Version;
 import printscript.lexer.LexerFactory;
 import printscript.parser.ParserFactory;
+import printscript.formatter.FormatterFactory;
 
 public class MyPrintScriptFormatter implements PrintScriptFormatter {
 
@@ -29,7 +30,7 @@ public class MyPrintScriptFormatter implements PrintScriptFormatter {
         Reader srcReader = new InputStreamReader(src, StandardCharsets.UTF_8);
         Version languageVersion = Version.from(version);
         var statements = ParserFactory.create(LexerFactory.create(srcReader, languageVersion), languageVersion);
-        new printscript.formatter.PrintScriptFormatter(rules).format(statements, writer);
+        FormatterFactory.create(rules, languageVersion).format(statements, writer);
     }
 
     private JsonObject translate(JsonObject original) {

@@ -27,13 +27,13 @@ test {
 }
 
 dependencies {
-    implementation 'ar.edu.austral.ingsis.printscript:printscript-common:3.0.0'
-    implementation 'ar.edu.austral.ingsis.printscript:printscript-ast:3.0.0'
-    implementation 'ar.edu.austral.ingsis.printscript:printscript-lexer:3.0.0'
-    implementation 'ar.edu.austral.ingsis.printscript:printscript-parser:3.0.0'
-    implementation 'ar.edu.austral.ingsis.printscript:printscript-interpreter:3.0.0'
-    implementation 'ar.edu.austral.ingsis.printscript:printscript-formatter:3.0.0'
-    implementation 'ar.edu.austral.ingsis.printscript:printscript-analyzer:3.0.0'
+    implementation 'ar.edu.austral.ingsis.printscript:printscript-common:3.1.0'
+    implementation 'ar.edu.austral.ingsis.printscript:printscript-ast:3.1.0'
+    implementation 'ar.edu.austral.ingsis.printscript:printscript-lexer:3.1.0'
+    implementation 'ar.edu.austral.ingsis.printscript:printscript-parser:3.1.0'
+    implementation 'ar.edu.austral.ingsis.printscript:printscript-interpreter:3.1.0'
+    implementation 'ar.edu.austral.ingsis.printscript:printscript-formatter:3.1.0'
+    implementation 'ar.edu.austral.ingsis.printscript:printscript-analyzer:3.1.0'
     implementation 'com.google.code.gson:gson:2.10.1'
     testImplementation 'junit:junit:4.13.1'
 }
